@@ -1,0 +1,698 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Lakshay Rao | Professional Web Developer</title>
+
+<meta name="description" content="Lakshay Rao - Web Developer creating modern, responsive and premium websites. Contact for website development.">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold: #d4af37;
+  --light-gold: #f8df91;
+  --black: #080808;
+  --card: #141414;
+  --muted: #aaa;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--black);
+  color: white;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 80% 20%, #d4af3718, transparent 35%),
+    radial-gradient(circle at 10% 80%, #d4af3710, transparent 35%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 8%;
+  position: fixed;
+  width: 100%;
+  top: 0;
+  background: #080808ee;
+  backdrop-filter: blur(15px);
+  z-index: 100;
+  border-bottom: 1px solid #d4af3730;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: #ccc;
+  transition: .3s;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+.menu-btn {
+  display: none;
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 140px 10% 80px;
+}
+
+.hero-content {
+  max-width: 850px;
+}
+
+.tag {
+  display: inline-block;
+  border: 1px solid #d4af3760;
+  padding: 10px 18px;
+  border-radius: 30px;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(48px, 8vw, 95px);
+  font-family: 'Playfair Display', serif;
+  line-height: 1.1;
+  margin-bottom: 22px;
+}
+
+.gold {
+  color: var(--gold);
+  text-shadow: 0 0 25px #d4af3740;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 580px;
+  line-height: 1.9;
+  margin-bottom: 30px;
+}
+
+.buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  padding: 15px 26px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 12px;
+  transition: .3s;
+  text-align: center;
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #f8df91, #b58a21);
+  color: #080808;
+}
+
+.btn-outline {
+  border: 1px solid var(--gold);
+  color: var(--gold);
+}
+
+.btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px #d4af3740;
+}
+
+section {
+  padding: 100px 10%;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 5vw, 48px);
+  margin-bottom: 18px;
+}
+
+.section-sub {
+  color: var(--muted);
+  margin-bottom: 40px;
+  line-height: 1.8;
+}
+
+.about-box {
+  background: linear-gradient(145deg, #191919, #0d0d0d);
+  border: 1px solid #d4af3730;
+  padding: 40px;
+  border-radius: 15px;
+  line-height: 2;
+  color: #bbb;
+}
+
+.about-box strong {
+  color: var(--gold);
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 18px;
+}
+
+.skill {
+  padding: 25px 15px;
+  text-align: center;
+  background: var(--card);
+  border: 1px solid #292929;
+  border-radius: 10px;
+  color: var(--light-gold);
+  font-weight: 600;
+  transition: .3s;
+}
+
+.skill:hover {
+  transform: translateY(-8px);
+  border-color: var(--gold);
+  box-shadow: 0 8px 30px #d4af3720;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+}
+
+.project {
+  background: linear-gradient(145deg, #191919, #0d0d0d);
+  border: 1px solid #303030;
+  border-radius: 13px;
+  padding: 28px;
+  transition: .35s;
+}
+
+.project:hover {
+  transform: translateY(-10px);
+  border-color: var(--gold);
+  box-shadow: 0 15px 40px #d4af3720;
+}
+
+.project-number {
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+}
+
+.project h3 {
+  font-size: 23px;
+  margin-bottom: 15px;
+}
+
+.project p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  min-height: 95px;
+}
+
+.project-tech {
+  margin-top: 20px;
+  color: var(--light-gold);
+  font-size: 11px;
+}
+
+.project-link {
+  display: inline-block;
+  margin-top: 25px;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.contact-box {
+  text-align: center;
+  background: linear-gradient(145deg, #1b180e, #0d0d0d);
+  border: 1px solid #d4af3750;
+  padding: 55px 25px;
+  border-radius: 15px;
+}
+
+.contact-box p {
+  color: #aaa;
+  margin: 20px auto 30px;
+  max-width: 550px;
+  line-height: 1.9;
+}
+
+.contact-details {
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.contact-item {
+  padding: 25px 15px;
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 10px;
+  transition: .3s;
+}
+
+.contact-item:hover {
+  border-color: var(--gold);
+  transform: translateY(-5px);
+}
+
+.contact-item .symbol {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.contact-item h3 {
+  color: var(--gold);
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+.contact-item p {
+  font-size: 13px;
+  color: #bbb;
+  margin: 0 0 15px;
+  overflow-wrap: anywhere;
+}
+
+.contact-item a {
+  color: var(--light-gold);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+footer {
+  border-top: 1px solid #d4af3730;
+  padding: 30px 10%;
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+  line-height: 2;
+}
+
+footer span {
+  color: var(--gold);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: .8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media(max-width: 768px) {
+  nav {
+    padding: 18px 6%;
+  }
+
+  .menu-btn {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    width: 100%;
+    background: #101010;
+    flex-direction: column;
+    padding: 25px 8%;
+    border-bottom: 1px solid var(--gold);
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .hero {
+    padding: 150px 7% 80px;
+  }
+
+  section {
+    padding: 75px 7%;
+  }
+
+  .about-box {
+    padding: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+  <a href="#home" class="logo">LAKSHAY.</a>
+
+  <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+
+<header class="hero" id="home">
+  <div class="hero-content reveal">
+
+    <div class="tag">WELCOME TO MY DIGITAL WORLD</div>
+
+    <h1>
+      Hi, I'm <span class="gold">Lakshay</span><br>
+      Web Developer.
+    </h1>
+
+    <p>
+      I create modern, responsive and visually stunning
+      digital experiences. Turning creative ideas into
+      powerful websites through code and innovation.
+    </p>
+
+    <div class="buttons">
+      <a href="#projects" class="btn btn-gold">
+        EXPLORE PROJECTS ↗
+      </a>
+
+      <a href="#contact" class="btn btn-outline">
+        CONTACT ME
+      </a>
+    </div>
+
+  </div>
+</header>
+
+<!-- ABOUT SECTION -->
+
+<section id="about">
+  <div class="reveal">
+
+    <div class="tag">WHO I AM</div>
+
+    <h2 class="section-title">
+      About <span class="gold">Me</span>
+    </h2>
+
+    <div class="about-box">
+      I'm <strong>Lakshay Rao</strong>, an aspiring web developer
+      passionate about technology, creativity and innovation.
+
+      <br><br>
+
+      I enjoy building websites, experimenting with new
+      technologies and developing digital projects that
+      combine functionality with premium design.
+
+      <br><br>
+
+      My goal is to grow as a developer and build meaningful
+      digital products that solve real-world problems.
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS SECTION -->
+
+<section id="skills">
+  <div class="reveal">
+
+    <div class="tag">MY EXPERTISE</div>
+
+    <h2 class="section-title">
+      My <span class="gold">Skills</span>
+    </h2>
+
+    <p class="section-sub">
+      Technologies I'm learning and using to build projects.
+    </p>
+
+    <div class="skills-grid">
+      <div class="skill">HTML5</div>
+      <div class="skill">CSS3</div>
+      <div class="skill">JavaScript</div>
+      <div class="skill">Python</div>
+      <div class="skill">Responsive Design</div>
+      <div class="skill">UI / UX</div>
+      <div class="skill">VS Code</div>
+      <div class="skill">Git & GitHub</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS SECTION -->
+
+<section id="projects">
+  <div class="reveal">
+
+    <div class="tag">MY CREATIONS</div>
+
+    <h2 class="section-title">
+      Featured <span class="gold">Projects</span>
+    </h2>
+
+    <p class="section-sub">
+      A selection of my website and programming projects.
+    </p>
+
+    <div class="projects-grid">
+
+      <div class="project">
+        <div class="project-number">PROJECT 01 / E-COMMERCE</div>
+        <h3>SHOPNOVA</h3>
+        <p>
+          A modern online shopping platform concept with
+          product displays, shopping cart and a premium interface.
+        </p>
+        <div class="project-tech">HTML · CSS · JavaScript</div>
+        <a href="#" class="project-link">LIVE DEMO ↗</a>
+      </div>
+
+      <div class="project">
+        <div class="project-number">PROJECT 02 / HEALTHCARE</div>
+        <h3>Lakshay Clinic</h3>
+        <p>
+          A professional clinic website concept featuring
+          healthcare information and a clean user interface.
+        </p>
+        <div class="project-tech">HTML · CSS · JavaScript</div>
+        <a href="#" class="project-link">LIVE DEMO ↗</a>
+      </div>
+
+      <div class="project">
+        <div class="project-number">PROJECT 03 / DIGITAL AGENCY</div>
+        <h3>InfluenceXMedia</h3>
+        <p>
+          A premium digital creative agency website concept
+          focused on branding and digital marketing.
+        </p>
+        <div class="project-tech">HTML · CSS · JavaScript</div>
+        <a href="#" class="project-link">LIVE DEMO ↗</a>
+      </div>
+
+      <div class="project">
+        <div class="project-number">PROJECT 04 / PYTHON</div>
+        <h3>AI Chatbot</h3>
+        <p>
+          An experimental Python chatbot project exploring
+          conversational interfaces and AI concepts.
+        </p>
+        <div class="project-tech">Python · AI Concepts</div>
+        <a href="mailto:lakshayrao210@gmail.com"
+           class="project-link">ASK ABOUT PROJECT ↗</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+
+<section id="contact">
+  <div class="reveal">
+
+    <div class="contact-box">
+
+      <div class="tag">GET IN TOUCH</div>
+
+      <h2 class="section-title">
+        Let's Work <span class="gold">Together.</span>
+      </h2>
+
+      <p>
+        Have a project in mind? Need a professional website?
+        Contact me and let's discuss your requirements.
+        I'm open to website projects and collaborations.
+      </p>
+
+      <div class="buttons" style="justify-content:center;">
+
+        <a href="mailto:lakshayrao210@gmail.com"
+           class="btn btn-gold">
+          ✉ EMAIL ME
+        </a>
+
+        <a href="https://wa.me/918745952240?text=Hello%20Lakshay%2C%20I%20am%20interested%20in%20your%20web%20development%20services."
+           target="_blank"
+           rel="noopener noreferrer"
+           class="btn btn-outline">
+          WHATSAPP ME
+        </a>
+
+        <a href="tel:+917701810097"
+           class="btn btn-outline">
+          ☎ CALL ME
+        </a>
+
+      </div>
+
+      <!-- CONTACT DETAILS -->
+
+      <div class="contact-details">
+
+        <div class="contact-item">
+          <div class="symbol">✉</div>
+          <h3>Email</h3>
+          <p>lakshayrao210@gmail.com</p>
+          <a href="mailto:lakshayrao210@gmail.com">
+            SEND EMAIL ↗
+          </a>
+        </div>
+
+        <div class="contact-item">
+          <div class="symbol">☎</div>
+          <h3>Phone</h3>
+          <p>+91 7701810097</p>
+          <a href="tel:+917701810097">
+            CALL NOW ↗
+          </a>
+        </div>
+
+        <div class="contact-item">
+          <div class="symbol">◉</div>
+          <h3>WhatsApp</h3>
+          <p>+91 8745952240</p>
+          <a href="https://wa.me/918745952240"
+             target="_blank"
+             rel="noopener noreferrer">
+            CHAT NOW ↗
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  © 2026 <span>LAKSHAY RAO</span> |
+  Designed with passion.
+
+  <br>
+  Web Developer | India
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function toggleMenu() {
+  document.getElementById("navLinks").classList.toggle("show");
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    document.getElementById("navLinks").classList.remove("show");
+  });
+});
+
+// Scroll animations
+
+const observer = new IntersectionObserver(entries => {
+
+  entries.forEach(entry => {
+
+    if (entry.isIntersecting) {
+      entry.target.classList.add("active");
+      observer.unobserve(entry.target);
+    }
+
+  });
+
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
